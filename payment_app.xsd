@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="paymentApp">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="users" type="UsersType"/>
+                <xs:element name="transactions" type="TransactionsType"/>
+                <xs:element name="paymentPlans" type="PaymentPlansType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:complexType name="UsersType">
+        <xs:sequence>
+            <xs:element name="user" type="UserType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="UserType">
+        <xs:sequence>
+            <xs:element name="firstName" type="xs:string"/>
+            <xs:element name="lastName" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+            <xs:element name="monthlySalary" type="xs:decimal"/>
+            <xs:element name="creditScore" type="CreditScoreType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+    <xs:simpleType name="CreditScoreType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Poor"/>
+            <xs:enumeration value="Fair"/>
+            <xs:enumeration value="Good"/>
+            <xs:enumeration value="Excellent"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="TransactionsType">
+        <xs:sequence>
+            <xs:element name="transaction" type="TransactionType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TransactionType">
+        <xs:sequence>
+            <xs:element name="merchantName" type="xs:string"/>
+            <xs:element name="amount" type="xs:decimal"/>
+            <xs:element name="currency" type="xs:string"/>
+            <xs:element name="date" type="xs:date"/>
+            <xs:element name="status" type="TransactionStatusType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="userId" type="xs:IDREF" use="required"/>
+    </xs:complexType>
+    <xs:simpleType name="TransactionStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Pending"/>
+            <xs:enumeration value="Active"/>
+            <xs:enumeration value="Completed"/>
+            <xs:enumeration value="Cancelled"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="PaymentPlansType">
+        <xs:sequence>
+            <xs:element name="paymentPlan" type="PaymentPlanType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="PaymentPlanType">
+        <xs:sequence>
+            <xs:element name="totalAmount" type="xs:decimal"/>
+            <xs:element name="numberOfInstallments" type="xs:positiveInteger"/>
+            <xs:element name="installmentAmount" type="xs:decimal"/>
+            <xs:element name="startDate" type="xs:date"/>
+            <xs:element name="planStatus" type="PlanStatusType"/>
+            <xs:element name="installments" type="InstallmentsType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="transactionId" type="xs:IDREF" use="required"/>
+    </xs:complexType>
+    <xs:simpleType name="PlanStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Active"/>
+            <xs:enumeration value="Completed"/>
+            <xs:enumeration value="Defaulted"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="InstallmentsType">
+        <xs:sequence>
+            <xs:element name="installment" type="InstallmentType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="InstallmentType">
+        <xs:sequence>
+            <xs:element name="dueDate" type="xs:date"/>
+            <xs:element name="amount" type="xs:decimal"/>
+            <xs:element name="status" type="InstallmentStatusType"/>
+        </xs:sequence>
+        <xs:attribute name="sequence" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+    <xs:simpleType name="InstallmentStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Pending"/>
+            <xs:enumeration value="Due"/>
+            <xs:enumeration value="Paid"/>
+            <xs:enumeration value="Overdue"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

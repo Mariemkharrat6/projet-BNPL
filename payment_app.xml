@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<paymentApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="payment_app.xsd">
+    <users>
+        <user id="U1">
+            <firstName>Mohamed</firstName>
+            <lastName>Ben Ali</lastName>
+            <email>mohamed.benali@email.com</email>
+            <monthlySalary>3000</monthlySalary>
+            <creditScore>Good</creditScore>
+        </user>
+        <user id="U2">
+            <firstName>Leila</firstName>
+            <lastName>Ben Foulen</lastName>
+            <email>leila.foulen@email.com</email>
+            <monthlySalary>4500</monthlySalary>
+            <creditScore>Excellent</creditScore>
+        </user>
+    </users>
+    <transactions>
+        <transaction id="T1001" userId="U1">
+            <merchantName>ElectroTech</merchantName>
+            <amount>1200.00</amount>
+            <currency>TND</currency>
+            <date>2025-01-15</date>
+            <status>Active</status>
+        </transaction>
+        <transaction id="T1002" userId="U2">
+            <merchantName>FashionStore</merchantName>
+            <amount>800.00</amount>
+            <currency>TND</currency>
+            <date>2025-01-20</date>
+            <status>Completed</status>
+        </transaction>
+    </transactions>
+    <paymentPlans>
+        <paymentPlan id="PP1" transactionId="T1001">
+            <totalAmount>1200.00</totalAmount>
+            <numberOfInstallments>4</numberOfInstallments>
+            <installmentAmount>300.00</installmentAmount>
+            <startDate>2025-02-01</startDate>
+            <planStatus>Active</planStatus>
+            <installments>
+                <installment sequence="1">
+                    <dueDate>2025-02-01</dueDate>
+                    <amount>300.00</amount>
+                    <status>Paid</status>
+                </installment>
+                <installment sequence="2">
+                    <dueDate>2025-03-01</dueDate>
+                    <amount>300.00</amount>
+                    <status>Due</status>
+                </installment>
+                <installment sequence="3">
+                    <dueDate>2025-04-01</dueDate>
+                    <amount>300.00</amount>
+                    <status>Pending</status>
+                </installment>
+                <installment sequence="4">
+                    <dueDate>2025-05-01</dueDate>
+                    <amount>300.00</amount>
+                    <status>Pending</status>
+                </installment>
+            </installments>
+        </paymentPlan>
+    </paymentPlans>
+</paymentApp>
